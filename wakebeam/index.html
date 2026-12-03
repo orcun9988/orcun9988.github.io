@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WakeBeam – Wake on LAN for iPhone</title><link rel="stylesheet" href="style.css"></head><body><main>
+<header><img src="icon.png" alt="WakeBeam icon"><div><h1>WakeBeam</h1><div class="muted">Wake on LAN for iPhone</div></div></header>
+<nav><a href="privacy.html">Privacy policy</a><a href="https://github.com/orcun9988/orcun9988.github.io/issues">Contact / report a problem</a></nav>
+<section><h2>What it does</h2><p>WakeBeam turns on computers on your network by sending a Wake-on-LAN “magic packet”. It scans your Wi-Fi for devices, shows whether they are on, and confirms that a computer really woke up. Widgets, Siri and Shortcuts are supported.</p></section>
+<section><h2>Getting started</h2><ol>
+<li><b>Prepare the computer.</b> Enable “Wake on LAN” in the BIOS/UEFI. On Windows, allow the network adapter to wake the computer (Device Manager › Network adapter › Power Management) and turn off Fast Startup. Use a network cable – most Wi-Fi cards cannot be woken.</li>
+<li><b>Add the device.</b> Open <i>Discover</i> and scan the network, or add the device by hand with its MAC address.</li>
+<li><b>Tap the power button.</b> WakeBeam sends the packet and tells you when the computer answers.</li></ol></section>
+<section><h2>Frequently asked questions</h2>
+<p><b>Why is the MAC address missing for some devices?</b><br>iOS does not let apps read the MAC addresses of other devices. WakeBeam can only show a MAC address when the device reveals it itself (for example Windows file sharing, AirPlay or Chromecast). Otherwise type it once, paste it, or scan it with the camera. On Windows run <code>ipconfig /all</code> and read “Physical Address”.</p>
+<p><b>The packet is sent but the PC stays off.</b><br>Check the BIOS setting, the adapter's power management, Fast Startup, and that the PC is connected by cable. Allow WakeBeam under Settings › Privacy &amp; Security › Local Network.</p>
+<p><b>Can I wake a PC from outside my home?</b><br>Yes, if your router forwards a UDP port to your network's broadcast address. Enter your public IP or DDNS name under “Wake over Internet”.</p>
+<p><b>Can WakeBeam shut a PC down?</b><br>No. Wake-on-LAN can only turn a computer on.</p></section>
+<p class="muted">Türkçe: WakeBeam, ağınızdaki bilgisayarları Wake-on-LAN ile açar. Sorularınız için yukarıdaki iletişim bağlantısını kullanın. <a href="privacy.html#tr">Gizlilik politikası</a></p>
+</main></body></html>
