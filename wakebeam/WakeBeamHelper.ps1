@@ -143,7 +143,10 @@ function Invoke-Sweep($networks) {
         }
     }
     if ($tasks.Count -gt 0) {
-        try { [void][System.Threading.Tasks.Task]::WaitAll($tasks.ToArray(), 4000) } catch { }
+        try {
+            [System.Threading.Tasks.Task[]]$pending = $tasks.ToArray([System.Threading.Tasks.Task])
+            [void][System.Threading.Tasks.Task]::WaitAll($pending, 4000)
+        } catch { }
     }
 }
 

@@ -11,7 +11,7 @@
 <li>Open Discover and scan. MAC addresses are filled in automatically; tap “Add all”.</li></ol>
 <p>The installer copies the script to <code>C:\ProgramData\WakeBeamHelper</code>, creates a scheduled task that starts it with Windows, and opens its TCP port (47009 by default) in Windows Firewall.</p>
 <p>To try it without installing: <code>powershell -ExecutionPolicy Bypass -File WakeBeamHelper.ps1</code>. To remove it: add <code>-Uninstall</code>.</p>
-<p class="muted">SHA-256 of the current script: <code>09cc0bf107f15650fe18aeab775b5f6d937c808ffd6617f153b3afcb4a8217b2</code></p></section>
+<p class="muted">SHA-256 of the current script: <code>29851295b11721b10330396d219ea70bd74acbe430e65ae31a59740354c7aaed</code></p></section>
 <section><h2>Notes</h2><ul>
 <li>The first scan runs at start-up and then every five minutes; computers must have been on at least once to be learned.</li>
 <li>The connection between the app and the helper is plain HTTP on your own network, protected by the token. Do not expose the port to the Internet.</li>
