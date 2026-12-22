@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WakeBeam Helper</title><link rel="stylesheet" href="style.css"><style>code,pre{font:14px/1.5 ui-monospace,Menlo,monospace}pre{background:rgba(128,128,128,.14);padding:12px 14px;border-radius:12px;overflow-x:auto}</style></head><body><main>
+<header><img src="icon.png" alt="WakeBeam icon"><div><h1>WakeBeam Helper</h1><div class="muted">Automatic MAC addresses and wake across networks</div></div></header>
+<nav><a href="index.html">← WakeBeam</a><a href="WakeBeamHelper.ps1" download>Download WakeBeamHelper.ps1</a><a href="#tr">Türkçe</a></nav>
+<section><h2>What it is</h2><p>iOS does not let apps read the MAC addresses of other devices, and wake packets do not cross routers. The helper is a single PowerShell script that you run on <b>one</b> always-on Windows computer inside the network of the PCs you want to wake. It learns the IP address, MAC address and name of every device in that network, remembers them (also while they are switched off), and sends Wake-on-LAN packets from inside that network when the app asks.</p>
+<p>It can only list devices and send wake packets. It cannot shut down or access other computers. Every request needs the token created at installation.</p></section>
+<section><h2>Install</h2><ol>
+<li>Download <a href="WakeBeamHelper.ps1" download>WakeBeamHelper.ps1</a> to the computer. You can open it in Notepad and read it first – it is plain text.</li>
+<li>Open <b>PowerShell as administrator</b> in the download folder and run:<pre>powershell -ExecutionPolicy Bypass -File WakeBeamHelper.ps1 -Install</pre></li>
+<li>The installer prints a <b>port</b> and a <b>token</b>. In the app open Settings › Helper, enter the computer's IP address, the port and the token, and tap “Connect and save”.</li>
+<li>Open Discover and scan. MAC addresses are filled in automatically; tap “Add all”.</li></ol>
+<p>The installer copies the script to <code>C:\ProgramData\WakeBeamHelper</code>, creates a scheduled task that starts it with Windows, and opens its TCP port (47009 by default) in Windows Firewall.</p>
+<p>To try it without installing: <code>powershell -ExecutionPolicy Bypass -File WakeBeamHelper.ps1</code>. To remove it: add <code>-Uninstall</code>.</p>
+<p class="muted">SHA-256 of the current script: <code>09cc0bf107f15650fe18aeab775b5f6d937c808ffd6617f153b3afcb4a8217b2</code></p></section>
+<section><h2>Notes</h2><ul>
+<li>The first scan runs at start-up and then every five minutes; computers must have been on at least once to be learned.</li>
+<li>The connection between the app and the helper is plain HTTP on your own network, protected by the token. Do not expose the port to the Internet.</li>
+<li>Works with Windows PowerShell 5.1 and PowerShell 7.</li></ul></section>
+<hr>
+<section id="tr"><h2>Türkçe</h2><p>iOS, uygulamaların başka cihazların MAC adresini okumasına izin vermez; uyandırma paketleri de yönlendiricilerden geçmez. Yardımcı, uyandırmak istediğiniz bilgisayarların ağındaki <b>tek bir</b> sürekli açık Windows bilgisayarda çalışan bir PowerShell betiğidir. O ağdaki her cihazın IP adresini, MAC adresini ve adını öğrenir, kapalıyken de hatırlar ve uygulama istediğinde Wake-on-LAN paketini o ağın içinden gönderir.</p>
+<p>Yalnızca cihazları listeleyebilir ve uyandırma paketi gönderebilir; başka bilgisayarları kapatamaz, onlara erişemez. Her istek kurulumda üretilen belirteci ister.</p>
+<ol><li><a href="WakeBeamHelper.ps1" download>WakeBeamHelper.ps1</a> dosyasını bilgisayara indirin (Not Defteri ile açıp okuyabilirsiniz).</li>
+<li>İndirdiğiniz klasörde <b>PowerShell'i yönetici olarak</b> açıp şunu çalıştırın:<pre>powershell -ExecutionPolicy Bypass -File WakeBeamHelper.ps1 -Install</pre></li>
+<li>Kurulum bir <b>port</b> ve bir <b>belirteç</b> yazdırır. Uygulamada Ayarlar › Yardımcı'ya bilgisayarın IP adresini, portu ve belirteci girin.</li>
+<li>Keşfet'te tarayın: MAC adresleri otomatik dolar; “Tümünü ekle”ye dokunun.</li></ol>
+<p>Kaldırmak için aynı komutu <code>-Uninstall</code> ile çalıştırın. Port İnternet'e açılmamalıdır.</p></section>
+</main></body></html>
